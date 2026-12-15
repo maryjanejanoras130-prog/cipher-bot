@@ -276,6 +276,10 @@ async def on_command_error(ctx, error):
         await ctx.send("Yo you forgot something, try again")
     elif isinstance(error, commands.BadArgument):
         await ctx.send("Hmm that didn't work, try tagging them again")
+bot.remove_command("join")
+bot.remove_command("leave")
+
+
 @bot.command()
 async def join(ctx):
     if ctx.author.voice and ctx.author.voice.channel:
