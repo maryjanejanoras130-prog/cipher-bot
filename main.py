@@ -1,3 +1,10 @@
+import discord
+from discord.ext import commands
+import random
+import re
+import json
+import asyncio
+import os
 # Keep Render happy - fake web server so it sees an open port
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
