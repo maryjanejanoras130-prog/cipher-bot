@@ -24,7 +24,7 @@ intents.message_content = True
 intents.members = True
 intents.voice_states = True
 
-bot = commands.Bot(command_prefix='cipher ', ...
+bot = commands.Bot(command_prefix='cipher ', intents=intents)
 
 # --- MEMORY ---
 user_memory = {}
