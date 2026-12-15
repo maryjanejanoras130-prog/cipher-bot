@@ -302,17 +302,16 @@ bot.remove_command("join")
 bot.remove_command("leave")
 
 
-@bot.command()
-async def join(ctx):
-    if ctx.author.voice and ctx.author.voice.channel:
-        channel = ctx.author.voice.channel
-        if ctx.voice_client:
-            await ctx.voice_client.move_to(channel)
-        else:
-             await channel.connect()
-        await ctx.send("Joined, I'm here vro 🔥")
-    else:
-                await ctx.send("Join a VC first vro, I can't follow nothing 💀")
+
+  
+    
+        
+            
+        
+             
+        
+
+                
 
 @bot.command()
 async def leave(ctx):
