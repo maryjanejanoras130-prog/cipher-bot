@@ -256,7 +256,45 @@ async def on_message(message):
             print(f"Learn error (not fatal): {e}")
 
     await bot.process_commands(message)
-
+@bot.command(name="math")
+async def math_cmd(ctx, *, expr: str = ""):
+    # supports: !math 1+1, !math 1+1=2, !math 5 plus 5
+    text = expr.lower().strip()
+    text = text.replace("what is", "").replace("calculate", "").replace("solve", "").strip()
+    text = text.replace("plus", "+").replace("minus", "-").replace("times", "*").replace("x", "*")
+    text = text.replace("divided by", "/").replace("divide", "/").replace("over", "/")
+    m = re.search(r"(\d+)\s*([\+\-\*/])\s*(\d+)\s*(?:=\s*(\d+))?", text)
+    if not m:
+        await ctx.send("Nya? Give me like `!math 1+1` or `!math 1+1=2` nya~ 🐱")
+        return
+    a = int(m.group(1))
+    op = m.group(2)
+    b = int(m.group(3))
+    user_ans = m.group(4)
+    try:
+        if op == "+":
+            ans = a + b
+        elif op == "-":
+            ans = a - b
+        elif op == "*":
+            ans = a * b
+        elif op == "/":
+            if b == 0:
+                await ctx.send("Nya?! Can't divide by zero nya! 😿")
+                return
+            ans = a / b
+            if ans == int(ans):
+                ans = int(ans)
+        if user_ans is not None:
+            user_ans = int(user_ans)
+            if user_ans == ans:
+                await ctx.send(f"Nya! Yes! {a} {op} {b} = {ans} nya! You're smart! 🐱")
+            else:
+                await ctx.send(f"Nya? Nope... {a} {op} {b} = {ans}, not {user_ans} nya~ 😿")
+        else:
+            await ctx.send(f"Nya! {a} {op} {b} = {ans} nya! 🐱")
+    except Exception:
+        await ctx.send("Nya? That math broke my brain nya~ 😿")
 # ===== START =====
 TOKEN = os.getenv("DISCORD_TOKEN")
 if not TOKEN:
