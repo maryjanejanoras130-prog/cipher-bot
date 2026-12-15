@@ -1,10 +1,24 @@
-import discord
-from discord.ext import commands
+# Keep Render happy - fake web server so it sees an open port
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import os
-import random
-import re
-import json
-import asyncio
+
+def keep_alive():
+    port = int(os.getenv("PORT", 10000))
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"Cipher is alive nya!")
+        def log_message(self, *a):
+            pass
+    try:
+        HTTPServer(("0.0.0.0", port), H).serve_forever()
+    except Exception as e:
+        print(f"Keep-alive failed: {e}")
+
+threading.Thread(target=keep_alive, daemon=True).start()
+
 
 # ===== SETUP =====
 intents = discord.Intents.default()
