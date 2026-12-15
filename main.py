@@ -287,7 +287,7 @@ async def join(ctx):
         if ctx.voice_client:
             await ctx.voice_client.move_to(channel)
         else:
-            await channel.connect()
+await channel.connect()
         await ctx.send("Joined, I'm here vro 🔥")
     else:
         await ctx.send("Join a VC first vro, I can't follow nothing 💀")
@@ -299,5 +299,17 @@ async def leave(ctx):
         await ctx.send("Aight I'm out ✌️")
     else:
         await ctx.send("I'm not even in VC vro")
+
+@bot.command(name="bot")
+async def bot_join(ctx):
+    if ctx.author.voice is None:
+        await ctx.send("Join a voice channel first!")
+        return
+    channel = ctx.author.voice.channel
+    if ctx.voice_client:
+        await ctx.voice_client.move_to(channel)
+    else:
+        await channel.connect()
+    await ctx.send("Cipher is here! 😼")
 
 bot.run(os.environ.get("DISCORD_TOKEN"))
