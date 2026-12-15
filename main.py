@@ -23,7 +23,26 @@ intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
 intents.voice_states = True
+bot = commands.Bot(command_prefix='cipher ', intents=intents)
+@bot.command(name="join")
+async def join(ctx):
+    if ctx.author.voice is None:
+        await ctx.send("Join a VC first!")
+        return
+    channel = ctx.author.voice.channel
+    if ctx.voice_client is not None:
+        await ctx.voice_client.move_to(channel)
+    else:
+        await channel.connect()
+    await ctx.send(f"Joined {channel.name}!")
 
+@bot.command(name="leave")
+async def leave(ctx):
+    if ctx.voice_client:
+        await ctx.voice_client.disconnect()
+        await ctx.send("Left VC!")
+    else:
+        await ctx.send("I'm not in a VC.")
 bot = commands.Bot(command_prefix='cipher ', intents=intents)
 
 # --- MEMORY ---
