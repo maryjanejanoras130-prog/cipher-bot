@@ -321,7 +321,7 @@ async def leave(ctx):
     else:
         await ctx.send("I'm not even in VC vro")
 
-@bot.command(name="bot")
+@bot.command(name="join", aliases=["bot"])
 async def bot_join(ctx):
     if ctx.author.voice is None:
         await ctx.send("Join a voice channel first!")
