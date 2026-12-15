@@ -290,7 +290,7 @@ async def join(ctx):
              await channel.connect()
         await ctx.send("Joined, I'm here vro 🔥")
     else:
-    await ctx.send("Join a VC first vro, I can't follow nothing 💀")
+                await ctx.send("Join a VC first vro, I can't follow nothing 💀")
 
 @bot.command()
 async def leave(ctx):
