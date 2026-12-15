@@ -228,6 +228,9 @@ async def rps(ctx, choice: str = ""):
 async def on_message(message):
     if message.author == bot.user:
         return
+        if message.content.lower().startswith("cipher join") or message.content.lower().startswith("cipher leave"):
+        await bot.process_commands(message)
+        return
     mem = remember_user(message.author)
     mem["last_msg"] = message.content.lower()
     if mem["count"] in [10, 25, 50]:
