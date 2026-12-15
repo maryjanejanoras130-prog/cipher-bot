@@ -13,6 +13,11 @@ import os
 def keep_alive():
     port = int(os.getenv("PORT", 10000))
     class H(BaseHTTPRequestHandler):
+                def do_HEAD(self):
+            self.send_response(200)
+            self.send_header("Content-type", "text/plain")
+            self.end_headers()
+
         def do_GET(self):
             self.send_response(200)
             self.end_headers()
