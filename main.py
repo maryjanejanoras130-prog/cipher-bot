@@ -227,8 +227,8 @@ async def rps(ctx, choice: str = ""):
 @bot.event
 async def on_message(message):
     if message.author == bot.user:
-        return
-        if message.content.lower().startswith("cipher join") or message.content.lower().startswith("cipher leave"):
+    return
+    if message.content.lower().startswith("cipher join") or message.content.lower().startswith("cipher leave"):
         await bot.process_commands(message)
         return
     mem = remember_user(message.author)
