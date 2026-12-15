@@ -276,5 +276,24 @@ async def on_command_error(ctx, error):
         await ctx.send("Yo you forgot something, try again")
     elif isinstance(error, commands.BadArgument):
         await ctx.send("Hmm that didn't work, try tagging them again")
+@bot.command()
+async def join(ctx):
+    if ctx.author.voice and ctx.author.voice.channel:
+        channel = ctx.author.voice.channel
+        if ctx.voice_client:
+            await ctx.voice_client.move_to(channel)
+        else:
+            await channel.connect()
+        await ctx.send("Joined, I'm here vro 🔥")
+    else:
+        await ctx.send("Join a VC first vro, I can't follow nothing 💀")
+
+@bot.command()
+async def leave(ctx):
+    if ctx.voice_client:
+        await ctx.voice_client.disconnect()
+        await ctx.send("Aight I'm out ✌️")
+    else:
+        await ctx.send("I'm not even in VC vro")
 
 bot.run(os.environ.get("DISCORD_TOKEN"))
